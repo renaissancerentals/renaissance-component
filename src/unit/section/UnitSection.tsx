@@ -25,7 +25,7 @@ import {
     enumToString,
     floorplanAddressToGoogleMap,
     formatPhoneNumber,
-    toUSD
+    toUSDRange
 } from "../../utils/Utils";
 import {Card} from "../../card/Card";
 import {TestimonialsCard} from "../../floorplan/card/TestimonialsCard";
@@ -176,7 +176,7 @@ export const UnitSection: React.FC<UnitSectionProps> = (
 
     const residentUtilityDetails = (utility: UtilityName) =>
         utility.averageMonthlyBill ?
-            capitalizeFirstLetter(utility.name) + " - Avg/Mo " + toUSD(utility.averageMonthlyBill)
+            capitalizeFirstLetter(utility.name) + " - Avg/Mo " + toUSDRange(utility.averageMonthlyBill, utility.averageMonthlyBillMax)
             : capitalizeFirstLetter(utility.name);
 
     const isAverageMonthlyBillPresent = () => unitFloorplan.floorplan.utilities.filter(utility => utility.type === UtilityType.RESIDENT_UTILITY).some(utility => utility.averageMonthlyBill != null);

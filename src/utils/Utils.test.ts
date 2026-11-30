@@ -19,6 +19,7 @@ import {
     renaissanceAddress,
     toNumber,
     toUSD,
+    toUSDRange,
     youtubeUrlToEmbedUrl
 } from './Utils';
 
@@ -99,6 +100,21 @@ describe('capitalizeFirstLetter', () => {
 describe('toUSD', () => {
     it('formats a number as USD currency with no decimals', () => {
         expect(toUSD(1500)).toBe('$1,500');
+    });
+});
+
+describe('toUSDRange', () => {
+    it('formats a range', () => {
+        expect(toUSDRange(75, 100)).toBe('$75 - $100');
+    });
+    it('formats a single amount when there is no maximum', () => {
+        expect(toUSDRange(75)).toBe('$75');
+        expect(toUSDRange(75, null)).toBe('$75');
+        expect(toUSDRange(75, 0)).toBe('$75');
+    });
+    it('shows a single amount when the maximum is not above the minimum', () => {
+        expect(toUSDRange(75, 75)).toBe('$75');
+        expect(toUSDRange(75, 50)).toBe('$75');
     });
 });
 

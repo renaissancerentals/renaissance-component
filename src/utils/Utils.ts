@@ -58,6 +58,9 @@ export const toUSD = (num: number) => new Intl.NumberFormat('en-US', {
     currency: 'USD',
     minimumFractionDigits: 0
 }).format(num);
+/** "$75 - $100" for a range, "$75" for a single amount or when the maximum is empty or not above the minimum. */
+export const toUSDRange = (min: number, max?: number | null) =>
+    max && max > min ? toUSD(min) + " - " + toUSD(max) : toUSD(min);
 export const toDate = (date: string) => new Date(date).toLocaleString('en-US');
 export const youtubeUrlToEmbedUrl = (youtubeUrl: string) => "https://www.youtube.com/embed/" + youtubeUrl.split("/").pop()?.trim() + "?rel=0";
 

@@ -33,7 +33,7 @@ import {
     floorplanAddressToGoogleMap,
     formatPhoneNumber,
     rangeFrom,
-    toUSD
+    toUSDRange
 } from "../../utils/Utils";
 import {Card} from "../../card/Card";
 import {TestimonialsCard} from "../card/TestimonialsCard";
@@ -182,7 +182,7 @@ export const FloorplanSection: React.FC<FloorplanSectionProps> = (
 
     const residentUtilityDetails = (utility: UtilityName) =>
         utility.averageMonthlyBill ?
-            capitalizeFirstLetter(utility.name) + " - Avg/Mo " + toUSD(utility.averageMonthlyBill)
+            capitalizeFirstLetter(utility.name) + " - Avg/Mo " + toUSDRange(utility.averageMonthlyBill, utility.averageMonthlyBillMax)
             : capitalizeFirstLetter(utility.name);
 
     const isAverageMonthlyBillPresent = () => floorplan.utilities.filter(utility => utility.type === UtilityType.RESIDENT_UTILITY).some(utility => utility.averageMonthlyBill != null);

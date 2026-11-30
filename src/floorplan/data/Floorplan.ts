@@ -36,6 +36,7 @@ export interface UtilityName {
     name: string;
     type: UtilityType;
     averageMonthlyBill: number;
+    averageMonthlyBillMax?: number | null;
 }
 
 export enum UtilityType {
